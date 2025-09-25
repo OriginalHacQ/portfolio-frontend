@@ -76,9 +76,14 @@ export function ProjectsGrid() {
             >
               <div className="relative overflow-hidden">
                 <img
-                  src={project.image || "/placeholder.svg?height=200&width=400&query=data science project"}
+                  src={project.image || "/placeholder.svg"}
                   alt={project.title}
                   className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+                  onError={(e) => {
+                    const el = e.currentTarget as HTMLImageElement
+                    if (el.src.includes("placeholder.svg")) return
+                    el.src = "/placeholder.svg"
+                  }}
                 />
                 <div className="absolute top-4 left-4">
                   <Badge variant="secondary" className="bg-primary/20 text-primary border-primary/30">

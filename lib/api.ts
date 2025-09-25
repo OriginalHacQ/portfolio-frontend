@@ -4,13 +4,13 @@ import type { Project } from "./types"
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || ""
 // Derive backend origin for serving uploaded assets (e.g., /uploads/*)
-const API_BASE = API_URL.replace(/\/api\/?$/, "")
+const API_BASE = API_URL ? API_URL.replace(/\/api\/?$/, "") : ""
 
 function assetUrl(p?: string): string {
   if (!p) return ""
   if (/^https?:\/\//i.test(p)) return p
   const clean = p.startsWith("/") ? p : `/${p}`
-  return `${API_BASE}${clean}`
+  return API_BASE ? `${API_BASE}${clean}` : clean
 }
 
 function mapBackendProject(p: any): Project {

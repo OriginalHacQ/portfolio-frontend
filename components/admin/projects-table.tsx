@@ -88,6 +88,11 @@ export function ProjectsTable({ projects, onEdit, onDelete }: ProjectsTableProps
                             src={project.image || "/placeholder.svg"}
                             alt={project.title}
                             className="w-10 h-10 rounded object-cover"
+                            onError={(e) => {
+                              const el = e.currentTarget as HTMLImageElement
+                              if (el.src.includes("placeholder.svg")) return
+                              el.src = "/placeholder.svg"
+                            }}
                           />
                         )}
                         <div>
