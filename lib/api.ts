@@ -51,7 +51,7 @@ function ensureApi() {
 
 export async function apiGetProjects(): Promise<Project[]> {
   ensureApi()
-  const res = await fetch(`${API_URL}/projects`, { cache: "no-store" })
+  const res = await fetch(`${API_URL}/api/projects`, { cache: "no-store" })
   if (!res.ok) throw new Error(`Failed to fetch projects: ${res.status}`)
   const data = await res.json()
   return Array.isArray(data) ? data.map(mapBackendProject) : []
@@ -77,10 +77,10 @@ export async function apiAddProject(
     if (files?.image) form.append("image", files.image)
     if (files?.video) form.append("video", files.video)
     files?.documents?.forEach((f) => form.append("documents", f))
-    res = await fetch(`${API_URL}/projects`, { method: "POST", body: form })
+  res = await fetch(`${API_URL}/api/projects`, { method: "POST", body: form })
   } else {
     const payload = mapToBackendFields(project)
-    res = await fetch(`${API_URL}/projects`, {
+  res = await fetch(`${API_URL}/api/projects`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -106,10 +106,10 @@ export async function apiUpdateProject(id: string, updates: Partial<Project> & R
     if (files?.image) form.append("image", files.image)
     if (files?.video) form.append("video", files.video)
     files?.documents?.forEach((f) => form.append("documents", f))
-    res = await fetch(`${API_URL}/projects/${id}`, { method: "PUT", body: form })
+  res = await fetch(`${API_URL}/api/projects/${id}`, { method: "PUT", body: form })
   } else {
     const payload = mapToBackendFields(updates)
-    res = await fetch(`${API_URL}/projects/${id}`, {
+  res = await fetch(`${API_URL}/api/projects/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -122,7 +122,7 @@ export async function apiUpdateProject(id: string, updates: Partial<Project> & R
 
 export async function apiDeleteProject(id: string): Promise<boolean> {
   ensureApi()
-  const res = await fetch(`${API_URL}/projects/${id}`, { method: "DELETE" })
+  const res = await fetch(`${API_URL}/api/projects/${id}`, { method: "DELETE" })
   if (res.status === 404) return true
   if (!res.ok) throw new Error(`Failed to delete project: ${res.status}`)
   return true
